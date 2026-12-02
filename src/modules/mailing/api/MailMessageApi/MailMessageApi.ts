@@ -33,35 +33,31 @@ class MailMessageApi {
     return MailMessage.fromDtos(response.data);
   };
 
-  sendMailMessage = async ({
-    mailboxId,
-    dto,
-    files,
-  }: {
-    mailboxId: number;
-    dto: SendMailMessageDto;
-    files: File[];
-  }): Promise<boolean> => {
-    const formData = new FormData();
+  // mailMessageApi.ts
+sendMailMessage = async ({
+  mailboxId,
+  dto,
+  files,
+}: {
+  mailboxId: number;
+  dto: SendMailMessageDto;
+  files: File[];
+}): Promise<boolean> => {
+  const form = new FormData();
+  form.append('message', JSON.stringify(dto));
 
-    formData.append('message', JSON.stringify(dto));
+  // use the exact field name your Nest interceptor expects
+  for (const f of files ?? []) form.append('files', f, f.name);
 
-    files.forEach(f => {
-      formData.append('attachment', f, encodeURIComponent(f.name));
-    });
+  const res = await baseApi.post(
+    UrlTemplateUtil.toPath(MailingApiRoutes.SEND_MESSAGE, { mailboxId }),
+    form
+    // don't set Content-Type manually; axios will add the boundary
+  );
 
-    const response = await baseApi.post(
-      UrlTemplateUtil.toPath(MailingApiRoutes.SEND_MESSAGE, { mailboxId }),
-      formData,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-    );
-
-    return response.data;
-  };
+  // treat any 2xx as success (covers 200/201/202/204 with empty body)
+  return res.status >= 200 && res.status < 300;
+};
 
   createContact = async ({
     mailboxId,

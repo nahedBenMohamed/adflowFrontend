@@ -642,4 +642,8 @@ export const routes = {
   },
   notes: '/notes',
   notFoundPage: `/${HttpStatusCode.NotFound}`,
+  formPreview: '/form-preview',
+  form(code: string) {
+    return `/form/${code}`;
+},
 };

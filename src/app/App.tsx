@@ -80,35 +80,35 @@ const App = observer(() => {
           <link
             sizes="180x180"
             rel="apple-touch-icon"
-            href={`/favicons/${envUtil.appNameLowerCase}/apple_touch_180x180.png`}
+            href={`/favicons/amwork/apple_touch_180x180.png`}
           />
           <link
             sizes="167x167"
             rel="apple-touch-icon"
-            href={`/favicons/${envUtil.appNameLowerCase}/apple_touch_167x167.png`}
+            href={`/favicons/amwork/apple_touch_167x167.png`}
           />
           <link
             sizes="152x262"
             rel="apple-touch-icon"
-            href={`/favicons/${envUtil.appNameLowerCase}/apple_touch_152x152.png`}
+            href={`/favicons/amwork/apple_touch_152x152.png`}
           />
           <link
             sizes="120x120"
             rel="apple-touch-icon"
-            href={`/favicons/${envUtil.appNameLowerCase}/apple_touch_120x120.png`}
+            href={`/favicons/amwork/apple_touch_120x120.png`}
           />
 
           <link
             rel="icon"
             sizes="16x16"
             type="image/svg+xml"
-            href={`/favicons/${envUtil.appNameLowerCase}/favicon_16x16.svg`}
+            href={`/favicons/amwork/favicon_16x16.svg`}
           />
           <link
             rel="icon"
             sizes="32x32"
             type="image/svg+xml"
-            href={`/favicons/${envUtil.appNameLowerCase}/favicon_32x32.svg`}
+            href={`/favicons/amwork/favicon_32x32.svg`}
           />
 
           {/* .png icons for Safari */}
@@ -116,13 +116,13 @@ const App = observer(() => {
             rel="icon"
             sizes="16x16"
             type="image/png"
-            href={`/favicons/${envUtil.appNameLowerCase}/favicon_16x16.png`}
+            href={`/favicons/amwork/favicon_16x16.png`}
           />
           <link
             rel="icon"
             sizes="32x32"
             type="image/png"
-            href={`/favicons/${envUtil.appNameLowerCase}/favicon_32x32.png`}
+            href={`/favicons/amwork/favicon_32x32.png`}
           />
         </Helmet>
 

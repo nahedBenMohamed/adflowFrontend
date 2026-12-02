@@ -64,7 +64,8 @@ import {
 import { HttpStatusCode } from 'axios';
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { HomePage } from '../pages';
-
+import FormPreviewPage from '../pages/FormPreviewPage';
+import FormPage from '../pages/FormPublicPage';
 // https://reactrouter.com/en/6.21.1/routers/create-browser-router
 export const createRouter = ({
   isBrowserSupported,
@@ -98,7 +99,15 @@ export const createRouter = ({
           path: '/',
           element: WithAuth(HomePage),
         },
+        {
+          path: '/form/:code',
+          element: <FormPage />,
+        },
 
+        {
+          path: '/form-preview',
+          element: <FormPreviewPage />,
+        },
         // Login
         {
           path: '/login',
